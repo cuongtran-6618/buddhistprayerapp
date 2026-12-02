@@ -85,7 +85,8 @@
   "notifications": {
     "open_prayer": "Mở Kinh",
     "snooze": "Báo Lại",
-    "time_to_pray": "Đến giờ tụng kinh"
+    "time_to_pray": "Đến giờ tụng kinh",
+    "channel_name": "Nhắc nhở tụng kinh"
   },
   "reminders": {
     "title": "Nhắc Nhở",
@@ -135,6 +136,8 @@
     "notification_schedule_body": "Không thể lên lịch thông báo. Vui lòng thử lại.",
     "notification_update": "Lỗi",
     "notification_update_body": "Không thể cập nhật thông báo. Vui lòng thử lại.",
-    "ok": "OK"
+    "ok": "OK",
+    "crash_title": "Đã xảy ra lỗi",
+    "crash_body": "Vui lòng khởi động lại ứng dụng"
   }
 }

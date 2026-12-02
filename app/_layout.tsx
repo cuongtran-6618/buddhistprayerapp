@@ -16,6 +16,7 @@ import { AppState, Text, View } from "react-native";
 import { PostHogProvider } from "posthog-react-native";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { Colors } from "@/constants/colors";
+import { i18n } from "@/lib/i18n";
 
 import { useTracks } from "@/hooks/use-tracks";
 import { usePlayerStore } from "@/store/player-store";
@@ -117,10 +118,10 @@ function CrashFallback() {
   return (
     <View style={{ flex: 1, backgroundColor: Colors.bg, alignItems: "center", justifyContent: "center", padding: 32 }}>
       <Text style={{ color: Colors.cream, fontSize: 18, textAlign: "center", marginBottom: 8 }}>
-        Something went wrong
+        {i18n.t("errors.crash_title")}
       </Text>
       <Text style={{ color: Colors.creamMuted, fontSize: 14, textAlign: "center" }}>
-        Please restart the app
+        {i18n.t("errors.crash_body")}
       </Text>
     </View>
   );

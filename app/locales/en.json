@@ -85,7 +85,8 @@
   "notifications": {
     "open_prayer": "Open Prayer",
     "snooze": "Snooze",
-    "time_to_pray": "Time to pray"
+    "time_to_pray": "Time to pray",
+    "channel_name": "Prayer Reminders"
   },
   "reminders": {
     "title": "Reminders",
@@ -135,6 +136,8 @@
     "notification_schedule_body": "Could not schedule notification. Please try again.",
     "notification_update": "Error",
     "notification_update_body": "Could not update notification. Please try again.",
-    "ok": "OK"
+    "ok": "OK",
+    "crash_title": "Something went wrong",
+    "crash_body": "Please restart the app"
   }
 }

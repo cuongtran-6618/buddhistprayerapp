@@ -52,7 +52,7 @@ export async function requestNotificationPermission(): Promise<boolean> {
 export async function setupNotificationCategory(): Promise<void> {
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync("prayer-reminders", {
-      name: "Prayer Reminders",
+      name: i18n.t("notifications.channel_name"),
       importance: Notifications.AndroidImportance.HIGH,
       sound: "default",
       vibrationPattern: [0, 250, 250, 250],
