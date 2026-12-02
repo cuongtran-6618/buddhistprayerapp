@@ -134,7 +134,7 @@ export function CreateReminderScreen({ onBack, onSave, reminderId }: CreateRemin
     <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={onBack}>
+        <Pressable style={styles.backButton} onPress={onBack} accessibilityRole="button" accessibilityLabel={i18n.t("a11y.back")}>
           <Ionicons name="arrow-back" size={20} color={Colors.cream} />
         </Pressable>
         <Text style={styles.headerTitle}>{existing ? i18n.t("create_reminder.title_edit") : i18n.t("create_reminder.title_new")}</Text>

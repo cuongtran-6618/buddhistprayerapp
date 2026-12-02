@@ -104,7 +104,7 @@ export function OnboardingScreen({ onNext }: OnboardingScreenProps) {
         {isFirstSlide ? (
           <View />
         ) : (
-          <Pressable onPress={goBack} hitSlop={12}>
+          <Pressable onPress={goBack} hitSlop={12} accessibilityRole="button" accessibilityLabel={i18n.t("a11y.back")}>
             <Ionicons name="arrow-back" size={20} color={Colors.muted} />
           </Pressable>
         )}
