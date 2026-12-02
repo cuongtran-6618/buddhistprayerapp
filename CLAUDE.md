@@ -41,7 +41,7 @@ npm test
 - All animation loops must use `useNativeDriver: true`. Never trigger re-renders to drive animations.
 - `ScrollView` is acceptable up to ~200 script lines. Beyond that, use `FlatList` with `getItemLayout`.
 - Callbacks passed as props must use `useCallback`. List items rendered from the tracks array must use `React.memo`.
-- Audio player must call `player.remove()` in its cleanup effect — no instance leaks on navigation.
+- Audio player comes from expo-audio's `useAudioPlayer` hook, which releases the instance on unmount — don't call `player.remove()` on it (double release). Pause on navigation via the `beforeRemove` listener.
 - Computed values (streak, progress) are derived on demand via pure functions — never stored as Zustand state.
 
 ---

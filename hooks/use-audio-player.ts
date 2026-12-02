@@ -4,6 +4,7 @@
  */
 import { COMPLETION_THRESHOLD_MS } from '@/constants/animation';
 import { Track } from '@/constants/tracks';
+import { i18n } from '@/lib/i18n';
 import { setAudioModeAsync, useAudioPlayerStatus, useAudioPlayer as useExpoAudioPlayer } from 'expo-audio';
 import { useNavigation } from 'expo-router';
 import { useEffect, useRef } from 'react';
@@ -30,7 +31,7 @@ export function useAudioPlayer(track: Track | null, onComplete?: () => void): Au
   playingRef.current = status.playing;
 
   useEffect(() => {
-    setAudioModeAsync({ playsInSilentMode: true });
+    setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'doNotMix' });
   }, []);
 
   // Pause when the user navigates away. `beforeRemove` fires synchronously
@@ -54,6 +55,11 @@ export function useAudioPlayer(track: Track | null, onComplete?: () => void): Au
       ? track.audio.asset
       : { uri: track.audio.uri };
     player.replace(source);
+    // Native release clears these controls on unmount; a new track overwrites them.
+    player.setActiveForLockScreen(true, {
+      title: i18n.t(`tracks.${track.id.replace(/-/g, '_')}.title`),
+      artist: i18n.t('player.lock_screen_artist'),
+    }, { showSeekForward: false, showSeekBackward: false });
   }, [track, player]);
 
   // Detect natural playback end (playing → stopped near duration)

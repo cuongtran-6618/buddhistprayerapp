@@ -44,7 +44,8 @@
     "greeting_evening": "Good evening"
   },
   "player": {
-    "now_chanting": "Now Chanting"
+    "now_chanting": "Now Chanting",
+    "lock_screen_artist": "Buddhist Prayer"
   },
   "milestone": {
     "title": "%{count}-Day Streak!",

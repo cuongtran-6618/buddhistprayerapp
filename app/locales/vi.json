@@ -44,7 +44,8 @@
     "greeting_evening": "Buổi tối thanh tịnh"
   },
   "player": {
-    "now_chanting": "Đang Tụng"
+    "now_chanting": "Đang Tụng",
+    "lock_screen_artist": "Tụng Kinh Phật"
   },
   "milestone": {
     "title": "%{count} Ngày Liên Tiếp!",
