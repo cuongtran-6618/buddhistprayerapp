@@ -1,12 +1,12 @@
 import { I18n } from "i18n-js";
 import { useMemo } from "react";
-import { useAppStore } from "@/store/app-store";
+import { getDeviceLanguage, useAppStore } from "@/store/app-store";
 import en from '@/app/locales/en.json';
 import vi from '@/app/locales/vi.json';
 
 export const i18n = new I18n({ en, vi });
 i18n.defaultLocale = "vi";
-i18n.locale = "vi";
+i18n.locale = getDeviceLanguage();
 
 export type I18nHandle = { t: (key: string, vars?: object) => string; locale: string };
 

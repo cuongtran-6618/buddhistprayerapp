@@ -7,6 +7,18 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { getLocales } from "expo-localization";
+
+export type AppLanguage = 'vi' | 'en';
+
+/** Vietnamese device → 'vi'; everything else → 'en'. */
+export function resolveLanguage(languageCode: string | null | undefined): AppLanguage {
+  return languageCode === 'vi' ? 'vi' : 'en';
+}
+
+export function getDeviceLanguage(): AppLanguage {
+  return resolveLanguage(getLocales()[0]?.languageCode);
+}
 
 interface AppState {
   hasSeenOnboarding: boolean;
@@ -21,7 +33,7 @@ export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
       hasSeenOnboarding: false,
-      language: 'vi',
+      language: getDeviceLanguage(),
       _hydrated: false,
       setHasSeenOnboarding: (value) => set({ hasSeenOnboarding: value }),
       setLanguage: (lang) => set({ language: lang }),
